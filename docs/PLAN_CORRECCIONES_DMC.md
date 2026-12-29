@@ -189,3 +189,38 @@ Detalle de lo que pedía la fase:
 
 ## Fase 6: Control de calidad
 Capturas en desktop y móvil de cada página, comparadas con las de la Fase 0. Verificar el contraste (axe o Lighthouse), que todas las imágenes cargan haciendo scroll en móvil, el peso de Inicio y el número de pantallas. Búsqueda final sin "B2B", "B2C", "Km 168" (en cifras), "Rio Grande", "&" en títulos ni "instagram.com" genérico. Ejecutar los tests de `tests/`.
+
+---
+
+## Ronda 2: comentarios de Xavier en el sitio de revisión (19-dic-2026)
+Fuente: https://ju-revision-web.netlify.app/ (35 comentarios; el número es el del pin en el sitio).
+
+### Aplicados el 29-dic-2026 (28)
+| Página | Comentarios | Cambio |
+|---|---|---|
+| Inicio | 1, 2, 3, 16, 22 | "Grama" y "finca" en singular; título, subtítulo y servicios como los redactó |
+| Inicio | 4 | WhatsApp primero en cintillo, footer y Contacto; el fijo pasa a segundo plano |
+| Inicio | 17 | Cifras: "50 ha de producción propia" y "+7 millones de m² revegetados con hidrosiembra" |
+| Inicio | 18, 20, 21 | Fotos nuevas de grama, hidrosiembra y vivero (`site/assets/img/servicio_*.webp`) |
+| Todo el sitio | 23 | Todas las gramas son de pleno sol. San Agustín ya no se ofrece para sombra y la calculadora no pregunta por el sol |
+| Todo el sitio | 6, 7, 25, 31 | Sin merma ni 5%: se cotizan los m² que indica el cliente |
+| Todo el sitio | 8 | Sin "rollos"; "cospe (alfombra)" solo donde hace falta explicarlo |
+| Todo el sitio | 29 | Tarima de 50 m² exactos; sin pluma hidráulica |
+| Nosotros | 27, 28 | 4 líneas (grama, vivero, hidrosiembra y pitahaya); "soluciones verdes" |
+| Comercial | 30 | Sin "sistemas de riego" |
+| Hidrosiembra | 11, 12, 14, 15 | Metraje solo en m², botón y texto de ayuda nuevos, "control de erosión en taludes" |
+| Catálogo | 32, 33, 34 | Sin "botánico vivo"; "Plantas, palmas y árboles cultivados"; filtro "Árboles" |
+| Calculadora | 10 | Sin la etiqueta "Cálculo agronómico" |
+
+### Pendientes de respuesta (7)
+| Comentario | Qué falta |
+|---|---|
+| 5 | Menú "Grama, Vivero, Hidrosiembra": decidir qué pasa con Residencial y Comercial |
+| 9 | Confirmar el cambio de la calculadora por descripción + m² + enlace de cómo medir |
+| 13 | Lista correcta de servicios para el formulario de Hidrosiembra |
+| 19 | Foto de un proyecto comercial real |
+| 24 | Textos de grama de la web actual (permiso para leer jardinesurbanos.com) |
+| 26 | Texto de Nosotros que escribirá Xavier (hoy sigue diciendo "más de 7 hectáreas") |
+| 35 | Qué especies van en "sol" y cuáles en "interior" |
+
+Por confirmar: ortografía de "cospe" y si "+5,000 m²/día" se mantiene en la página de Hidrosiembra.

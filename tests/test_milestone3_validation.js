@@ -120,7 +120,17 @@ if (jsonLdMatch) {
 console.log('\n--- 5. Master Showcase Section Requirements ---');
 assert(indexHtml.includes('assets/img/DJI_0677-Mejorado-NR.jpg'), 'Hero references real drone photo DJI_0677-Mejorado-NR.jpg');
 assert(indexHtml.includes('+25 años'), 'Credibility banner includes +25 años trayectoria');
-assert(indexHtml.includes('Fincas propias en Coclé'), 'Credibility banner includes Fincas propias en Coclé');
+assert(indexHtml.includes('Finca propia en Coclé'), 'Franja de cifras: finca propia (singular) en Coclé');
+assert(indexHtml.includes('50 ha') && indexHtml.includes('+7 millones'), 'Franja de cifras: 50 ha y +7 millones de m² revegetados');
+assert(!indexHtml.includes('m²/día') && !indexHtml.includes('Adaptación genética'), 'Franja de cifras sin capacidad diaria ni adaptación genética');
+
+// Revisión del cliente (dic. 2026): palabras que no deben aparecer en ninguna página
+['index.html', 'nosotros', 'residencial', 'comercial', 'hidrosiembra', 'catalogo', 'calculadora', 'contacto', 'politica-de-datos'].forEach(p => {
+  const file = p.endsWith('.html') ? p : p + '/index.html';
+  const visible = fs.readFileSync(path.join(SITE_DIR, file), 'utf-8').replace(/<(script|style)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '');
+  const found = visible.match(/\brollos?\b|\bmerma\b|\bfincas\b|botánico vivo|vivero botánico|pluma hidráulica|erosión de taludes|45 m²/gi);
+  assert(!found, `${file} sin términos retirados por el cliente${found ? ': ' + found.join(', ') : ''}`);
+});
 assert(indexHtml.includes('href="calculadora/"'), 'Inicio enlaza a la calculadora única (revisión DMC: un botón, no el formulario)');
 assert(indexHtml.includes('catalog-grid'), 'Botanical catalog grid markup is present');
 assert(indexHtml.includes('ba-comparator'), 'Before/After comparator markup is present');

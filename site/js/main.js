@@ -131,7 +131,6 @@
     const state = {
       areaNet: 250,
       scenario: 'residencial',
-      sun: 'sol',
       location: '',
       includeInstall: 'Solo suministro en obra / finca'
     };
@@ -140,14 +139,11 @@
     const rangeInput = calcWidget.querySelector('.range-slider');
     const numberInput = calcWidget.querySelector('.calc-number-input');
     const scenarioPills = calcWidget.querySelectorAll('[data-scenario]');
-    const sunButtons = calcWidget.querySelectorAll('[data-sun]');
     const installCheckbox = calcWidget.querySelector('#calc-install-checkbox');
     const locationInput = calcWidget.querySelector('#calc-location-input');
 
     // Outputs
     const grossM2El = calcWidget.querySelector('#calc-gross-m2');
-    const netM2El = calcWidget.querySelector('#calc-net-m2');
-    const wasteM2El = calcWidget.querySelector('#calc-waste-m2');
     const recTitleEl = calcWidget.querySelector('#calc-rec-title');
     const recSciEl = calcWidget.querySelector('#calc-rec-sci');
     const recDescEl = calcWidget.querySelector('#calc-rec-desc');
@@ -160,9 +156,7 @@
     function updateView() {
       const quote = calc.calculateLawnQuote(state);
 
-      if (grossM2El) grossM2El.textContent = quote.areaGross.toLocaleString('es-PA');
-      if (netM2El) netM2El.textContent = `${quote.areaNet.toLocaleString('es-PA')} m²`;
-      if (wasteM2El) wasteM2El.textContent = `+${quote.wasteM2} m² (+5%)`;
+      if (grossM2El) grossM2El.textContent = quote.areaNet.toLocaleString('es-PA');
       if (recTitleEl) recTitleEl.textContent = quote.recommendedVariety;
 
       const refPriceEl = calcWidget.querySelector('#calc-ref-price');
@@ -175,7 +169,7 @@
         else if (quote.varietyKey === 'hidrosiembra') { unitP = '$1.85 / m² (ref.)'; unitVal = 1.85; }
         else { unitP = '$3.75 / m² (ref.)'; unitVal = 3.75; }
 
-        const totalEst = quote.areaGross > 0 ? ` • Total estimado: $${(quote.areaGross * unitVal).toLocaleString('es-PA', {minimumFractionDigits: 2, maximumFractionDigits: 2})}` : '';
+        const totalEst = quote.areaNet > 0 ? ` • Total estimado: $${(quote.areaNet * unitVal).toLocaleString('es-PA', {minimumFractionDigits: 2, maximumFractionDigits: 2})}` : '';
         refPriceEl.innerHTML = `${unitP}<span class="calc-total-est" style="font-size:0.75rem; font-weight:normal;">${totalEst}</span>`;
       }
       if (recSciEl) recSciEl.textContent = quote.scientificName;
@@ -186,7 +180,7 @@
         if (quote.isHydroseeding) {
           palletsEl.textContent = 'Aplicación mecanizada en obra';
         } else {
-          palletsEl.textContent = `~${quote.estimatedPallets} tarimas de finca`;
+          palletsEl.textContent = `${quote.estimatedPallets} ${quote.estimatedPallets === 1 ? 'tarima' : 'tarimas'} de 50 m²`;
         }
       }
 
@@ -202,7 +196,7 @@
 
       if (whatsappBtn) {
         whatsappBtn.href = quote.whatsappUrl;
-        whatsappBtn.setAttribute('data-area-m2', quote.areaGross);
+        whatsappBtn.setAttribute('data-area-m2', quote.areaNet);
         whatsappBtn.setAttribute('data-grass-variety', quote.recommendedVariety);
         whatsappBtn.setAttribute('data-product-category', quote.isB2B ? 'B2B' : 'Residencial');
       }
@@ -235,16 +229,6 @@
         scenarioPills.forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
         state.scenario = pill.getAttribute('data-scenario') || 'residencial';
-        updateView();
-      });
-    });
-
-    // Sun selection
-    sunButtons.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        sunButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.sun = btn.getAttribute('data-sun') || 'sol';
         updateView();
       });
     });
@@ -292,8 +276,7 @@
           email: clientEmailInput ? clientEmailInput.value.trim() : '',
           location: locationInput ? locationInput.value.trim() : '',
           areaNet: state.areaNet,
-          scenario: state.scenario,
-          sun: state.sun
+          scenario: state.scenario
         };
         try {
           const existing = JSON.parse(localStorage.getItem('jusa_captured_leads') || '[]');
@@ -380,7 +363,7 @@
     <div class="header">
       <div class="brand">
         <h1>JARDINES URBANOS, S.A.</h1>
-        <p>Productores desde 1999 • Fincas en Río Grande, Coclé (Km 168)</p>
+        <p>Productores desde 1999 • Finca en Río Grande, Coclé (Km 168)</p>
       </div>
       <div class="meta">
         <strong>PRE-COTIZACIÓN #${quoteNum}</strong>
@@ -399,7 +382,6 @@
         <div class="box">
           <div class="box-title">Parámetros del Terreno</div>
           <div class="row"><span>Escenario:</span><strong>${quote.scenarioLabel}</strong></div>
-          <div class="row"><span>Exposición solar:</span><strong>${quote.sunLabel}</strong></div>
           <div class="row"><span>Modalidad:</span><strong>${state.includeInstall}</strong></div>
           <div class="row"><span>Clasificación:</span><strong>${quote.isB2B ? 'Proyecto de obra / ingeniería' : 'Residencial'}</strong></div>
         </div>
@@ -407,12 +389,11 @@
 
       <div class="highlight-banner">
         <div>
-          <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#A8E67A;">Volumen Total Recomendado (+5% Merma Técnica)</div>
-          <div style="font-size:13px; color:#D8E2DC; margin-top:4px;">Área Neta: ${quote.areaNet.toLocaleString('es-PA')} m² + Merma de corte: +${quote.wasteM2} m²</div>
+          <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#A8E67A;">Metraje solicitado</div>
         </div>
         <div style="text-align:right;">
-          <span class="big">${quote.areaGross.toLocaleString('es-PA')} m²</span>
-          <div style="font-size:12px; color:#71B347;">${quote.isHydroseeding ? 'Aplicación mecanizada en obra' : '~' + quote.estimatedPallets + ' Tarimas de Finca'}</div>
+          <span class="big">${quote.areaNet.toLocaleString('es-PA')} m²</span>
+          <div style="font-size:12px; color:#71B347;">${quote.isHydroseeding ? 'Aplicación mecanizada en obra' : quote.estimatedPallets + ' tarimas de 50 m²'}</div>
         </div>
       </div>
 
@@ -431,7 +412,7 @@
       </div>
     </div>
     <div class="footer">
-      <div><strong>Jardines Urbanos, S.A.</strong> • RUC / Finca Río Grande, Coclé, Panamá</div>
+      <div><strong>Jardines Urbanos, S.A.</strong> • Finca Río Grande, Coclé, Panamá</div>
       <div>Tel: (+507) 226-0494 • WhatsApp: (+507) 6539-0949 • ventas@jardinesurbanos.com</div>
     </div>
   </div>
@@ -448,7 +429,7 @@
         const lead = validateClientLead();
         if (!lead) return;
         const quote = calc.calculateLawnQuote(state);
-        const subject = encodeURIComponent(`Solicitud de Cotización (${quote.areaGross} m² - ${quote.recommendedVariety}) - ${lead.name}`);
+        const subject = encodeURIComponent(`Solicitud de Cotización (${quote.areaNet} m² - ${quote.recommendedVariety}) - ${lead.name}`);
         const body = encodeURIComponent(
           `Hola equipo de Ventas de Jardines Urbanos, S.A.,
 
@@ -468,11 +449,9 @@
 ` +
           `• Variedad Recomendada: ${quote.recommendedVariety} (${quote.scientificName})
 ` +
-          `• Área Neta del Terreno: ${quote.areaNet} m²
+          `• Área: ${quote.areaNet} m²
 ` +
-          `• Total con +5% Merma Técnica: ${quote.areaGross} m²
-` +
-          `• Logística estimada: ${quote.isHydroseeding ? 'Hidrosiembra mecanizada' : '~' + quote.estimatedPallets + ' tarimas'}
+          `• Logística estimada: ${quote.isHydroseeding ? 'Hidrosiembra mecanizada' : quote.estimatedPallets + ' tarimas de 50 m²'}
 ` +
           `• Modalidad: ${state.includeInstall}
 
@@ -956,19 +935,19 @@ ${lead.name}`
         {
           src: 'assets/video/finca_oficial_jusa.mp4',
           svgIcon: '<svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 11 1-3h4l2 3v4h-3"/><circle cx="18" cy="17" r="3"/><circle cx="6" cy="15" r="5"/><path d="M6 10h5l1 5"/><path d="M11 15h4"/></svg>',
-          title: 'Nuestras fincas en plena acción en Río Grande, Coclé',
+          title: 'Nuestra finca en plena acción en Río Grande, Coclé',
           desc: 'Observa la escala de nuestras 7 hectáreas tecnificadas, el cuidado agronómico y la preparación de despachos a nivel nacional.'
         },
         {
           src: 'assets/video/gramas_oficial_jusa.mp4',
           svgIcon: '<svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
-          title: 'Cosecha fresca de grama en rollos cortada el mismo día para tu obra',
+          title: 'Cosecha fresca de grama cortada el mismo día para tu obra',
           desc: 'Césped vivo de alta densidad listo para entrega inmediata con 100% de prendimiento garantizado en suelos panameños.'
         },
         {
           src: 'assets/video/viveros_oficial_jusa.mp4',
           svgIcon: '<svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V8"/><path d="M12 8C8 8 5 5 5 2c4 0 7 3 7 6Z"/><path d="M12 8c4 0 7-3 7-6-4 0-7 3-7 6Z"/><path d="M12 11c-4 1-7-1-9-4 3-1 7 0 9 4Z"/><path d="M12 11c4 1 7-1 9-4-3-1-7 0-9 4Z"/></svg>',
-          title: 'Vivero botánico completo con palmas reales y árboles en cepellón',
+          title: 'Vivero completo con palmas reales y árboles en cepellón',
           desc: 'Recorre nuestros lotes de ejemplares adultos preparados con poda radicular para proyectos residenciales y urbanísticos.'
         },
         {

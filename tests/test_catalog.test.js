@@ -132,7 +132,7 @@ runTest("Filtro 'palma' debe retornar al menos 5 palmas ornamentales", () => {
   assert.ok(names.includes('Palma Areca'));
 });
 
-runTest("Filtro 'arbol' debe retornar árboles nativos (preparado, neem, panamá, guayacán, roble)", () => {
+runTest("Filtro 'arbol' debe retornar árboles (preparado, neem, panamá, guayacán, roble)", () => {
   const result = JUSA_Catalog.filterBotanicalCatalog({ category: 'arbol' });
   assert.ok(result.length >= 5, `Se esperaban >= 5 árboles, encontrados: ${result.length}`);
   const names = result.map(r => r.name);
@@ -198,10 +198,14 @@ runTest("Filtro por alta resistencia al tráfico (traffic: true) debe aislar la 
   });
 });
 
+runTest('Todas las gramas son de pleno sol', () => {
+  JUSA_Catalog.filterBotanicalCatalog({ category: 'grama' }).forEach(g => assert.strictEqual(g.sunRequirement, 'sol', g.name));
+});
+
 runTest("Filtro por condición solar 'sombra' debe retornar especies de sombra parcial", () => {
   const result = JUSA_Catalog.filterBotanicalCatalog({ sun: 'sombra' });
   const ids = result.map(r => r.id);
-  assert.ok(ids.includes('sp_san_agustin'));
+  assert.ok(!ids.includes('sp_san_agustin'), 'San Agustín es de pleno sol');
   assert.ok(ids.includes('sp_monstera'));
   assert.ok(ids.includes('sp_palma_areca'));
 });

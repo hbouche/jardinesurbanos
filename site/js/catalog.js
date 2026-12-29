@@ -32,9 +32,9 @@
 
   const CATEGORIES = [
     { key: 'all', label: 'Todo el inventario', icon: '' },
-    { key: 'grama', label: 'Gramas naturales', icon: '' },
+    { key: 'grama', label: 'Grama', icon: '' },
     { key: 'palma', label: 'Palmas ornamentales', icon: '' },
-    { key: 'arbol', label: 'Árboles nativos', icon: '' },
+    { key: 'arbol', label: 'Árboles', icon: '' },
     { key: 'planta', label: 'Plantas ornamentales', icon: '' },
     { key: 'b2b', label: 'Hidrosiembra', icon: '' }
   ];
@@ -44,7 +44,7 @@
    */
   const BOTANICAL_SPECIES = [
     // -------------------------------------------------------------
-    // GRAMAS NATURALES EN ROLLO (CULTIVO PROPIO EN COCĹÉ)
+    // GRAMA (CULTIVO PROPIO EN COCLÉ) — todas las variedades son de pleno sol
     // -------------------------------------------------------------
     {
       id: 'sp_zoysia_toro',
@@ -67,7 +67,7 @@
       shortDescription: 'Césped esmeralda de hoja media cultivado en Río Grande, Coclé. Resiste el pisoteo intenso de canchas y mascotas, y se regenera rápido.',
       features: [
         'Máxima resistencia al pisoteo y juegos deportivos',
-        'Despacho en rollos frescos desde finca en Coclé',
+        'Despacho fresco en tarimas desde la finca en Coclé',
         'Rápido enraizamiento en suelos tropicales'
       ],
       price: 'Ref. $3.75 / m²',
@@ -107,7 +107,7 @@
       name: 'Grama San Agustín',
       scientificName: 'Stenotaphrum secundatum',
       category: 'grama',
-      subcategory: 'gramas_sombra',
+      subcategory: 'gramas_hoja_ancha',
       photoUrl: 'assets/img/SAN-AGUSTIN-CLOSEUP.webp',
       alternatePhotos: ['assets/img/SAN-AGUSTIN-HEADER.webp', 'assets/img/TARIMAS-SAN-AGUSTIN.webp'],
       isRealPhoto: true,
@@ -116,19 +116,19 @@
       sourceTag: OFFICIAL_PHOTO_TAG,
       badge: 'Foto oficial JUSA',
       badgeClass: 'badge-official',
-      sunRequirement: 'sombra',
-      sunLabel: 'Sombra parcial / filtrada',
+      sunRequirement: 'sol',
+      sunLabel: 'Pleno sol directo',
       coastalSalinityTolerance: false,
       trafficTolerance: false,
-      shortDescription: 'Césped de hoja ancha verde azulada; la variedad de mayor desempeño en zonas residenciales con sombra parcial proyectada por árboles maduros o muros perimetrales altos.',
+      shortDescription: 'Césped de hoja ancha y color verde azulado que forma un tapete tupido, para jardines residenciales a pleno sol.',
       features: [
-        'Tolerancia fisiológica superior a sombra parcial',
+        'Variedad de pleno sol',
         'Césped tupido que inhibe la aparición de malezas',
-        'Excelente estética para jardines residenciales arbolados'
+        'Excelente estética para jardines residenciales'
       ],
       price: 'Ref. $3.25 / m²',
       unit: 'm²',
-      tags: ['Grama', 'San Agustín', 'Sombra Parcial', 'Residencial', 'PH', 'Verde Azulado']
+      tags: ['Grama', 'San Agustín', 'Pleno Sol', 'Residencial', 'PH', 'Verde Azulado']
     },
 
     // -------------------------------------------------------------
