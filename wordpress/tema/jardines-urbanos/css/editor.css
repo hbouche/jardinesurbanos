@@ -1,0 +1,6 @@
+/* El editor del blog se parece a la página publicada */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+body { font-family: 'Plus Jakarta Sans', sans-serif; color: #122B1D; line-height: 1.75; }
+h1, h2, h3, h4 { font-family: 'Fraunces', Georgia, serif; color: #122B1D; line-height: 1.25; }
+a { color: #2E6F40; font-weight: 600; }
+img { border-radius: 12px; }

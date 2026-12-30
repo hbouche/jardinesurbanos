@@ -1,0 +1,28 @@
+.jusa-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; max-width: 1100px; margin: 12px 0 26px; }
+.jusa-tarjeta { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 16px; }
+.jusa-tarjeta strong { display: block; font-size: 15px; }
+.jusa-tarjeta span { color: #50575e; }
+.jusa-tarjeta p { margin: 12px 0 0; }
+
+.jusa-campos { max-width: 900px; }
+.jusa-titulo { font-size: 23px !important; font-weight: 400; margin: 0 0 8px !important; padding: 0 !important; }
+.jusa-grupo { background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; margin: 0 0 10px; }
+.jusa-grupo > summary { cursor: pointer; padding: 13px 16px; font-size: 14px; font-weight: 600; }
+.jusa-grupo[open] > summary { border-bottom: 1px solid #dcdcde; }
+.jusa-campo { padding: 12px 16px; border-bottom: 1px solid #f0f0f1; }
+.jusa-campo:last-child { border-bottom: 0; }
+.jusa-ficha .jusa-campo { padding-left: 0; padding-right: 0; }
+.jusa-nombre { display: block; font-weight: 600; margin-bottom: 5px; }
+.jusa-marca { background: #e3eddb; color: #1e4630; border-radius: 99px; padding: 2px 9px; font-size: 11px; font-weight: 600; }
+.jusa-medio { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.jusa-medio > div { flex: 1; min-width: 240px; }
+.jusa-vista { width: 230px; height: 140px; object-fit: cover; border-radius: 6px; background: #f0f0f1; }
+.jusa-alt { display: block; margin-top: 10px; color: #50575e; }
+.jusa-original { color: #50575e; margin: 6px 0 0; }
+.jusa-original span { display: block; margin-bottom: 4px; }
+.jusa-ficha label { margin-right: 14px; }
+
+/* En las páginas fijas no hay nada que decidir sobre estado, dirección ni vista previa */
+.jusa-fija #preview-action, .jusa-fija .misc-pub-post-status, .jusa-fija .misc-pub-visibility,
+.jusa-fija .misc-pub-curtime, .jusa-fija #edit-slug-box, .jusa-fija .page-title-action,
+.jusa-fija #save-action { display: none; }
