@@ -7,7 +7,7 @@
  * - Asociación estricta de fotos reales a 'assets/img/' con badge 'Foto oficial JUSA'
  * - Especies nativas representadas mediante mockups IA en 'assets/mockups/' con descargo explícito '[Variedad de finca • imagen referencial]'
  * - Precios referenciales de vivero y finca en Río Grande, Coclé
- * - Filtros por categoría ('all', 'grama', 'palma', 'arbol', 'planta', 'b2b')
+ * - Filtros por categoría ('all', 'grama', 'palma', 'arbol', 'planta', 'agro')
  * - Búsqueda por texto y atributos fisiológicos (sol, salinidad costera, tráfico)
  * - Módulo UMD (Navegador: window.JUSA_Catalog, Node.js: module.exports)
  */
@@ -30,13 +30,13 @@
   const OFFICIAL_PHOTO_TAG = '[Foto oficial finca JUSA]';
   const MOCKUP_PHOTO_TAG = '[Variedad de finca • imagen referencial]';
 
+  // Descripciones tomadas de la web actual del cliente (jardinesurbanos.com, dic. 2026)
   const CATEGORIES = [
-    { key: 'all', label: 'Todo el inventario', icon: '' },
-    { key: 'grama', label: 'Grama', icon: '' },
-    { key: 'palma', label: 'Palmas ornamentales', icon: '' },
-    { key: 'arbol', label: 'Árboles', icon: '' },
-    { key: 'planta', label: 'Plantas ornamentales', icon: '' },
-    { key: 'b2b', label: 'Hidrosiembra', icon: '' }
+    { key: 'all', label: 'Todo el inventario', descripcion: 'Cultivados en nuestra finca y vivero de Río Grande, Coclé. Filtra por categoría y resistencia climática.' },
+    { key: 'grama', label: 'Gramas', descripcion: 'Tres variedades de grama adaptadas a diferentes usos y condiciones climáticas, para jardines, parques, campos deportivos y proyectos comerciales y residenciales.' },
+    { key: 'planta', label: 'Plantas', descripcion: 'Amplia variedad de plantas para proyectos residenciales e institucionales, con la mejor combinación de precio y calidad.' },
+    { key: 'arbol', label: 'Árboles', descripcion: 'Árboles de diversas especies y tamaños, nativos y ornamentales, ideales para reforestación, paisajismo urbano, jardines y proyectos ecológicos.' },
+    { key: 'palma', label: 'Palmas', descripcion: 'Palmas ornamentales de diferentes especies, tamaños y características, adaptadas a diversos climas y condiciones de suelo.' }
   ];
 
   /**
@@ -64,11 +64,11 @@
       sunLabel: 'Pleno sol directo',
       coastalSalinityTolerance: false,
       trafficTolerance: true,
-      shortDescription: 'Césped esmeralda de hoja media cultivado en Río Grande, Coclé. Resiste el pisoteo intenso de canchas y mascotas, y se regenera rápido.',
+      shortDescription: 'Hoja de textura media y color verde oscuro que conserva su intensidad todo el año. Densa y resistente, ideal para zonas transitadas, parques y proyectos comerciales.',
       features: [
-        'Máxima resistencia al pisoteo y juegos deportivos',
+        'Alta tolerancia al pisoteo',
         'Despacho fresco en tarimas desde la finca en Coclé',
-        'Rápido enraizamiento en suelos tropicales'
+        'Excelente tolerancia a la sequía'
       ],
       price: 'Ref. $3.75 / m²',
       unit: 'm²',
@@ -91,12 +91,12 @@
       sunRequirement: 'sol',
       sunLabel: 'Pleno sol directo',
       coastalSalinityTolerance: true,
-      trafficTolerance: false,
-      shortDescription: 'Césped de textura fina y raíces profundas con máxima tolerancia comprobada al salitre, brisa marina y sequías en casas de playa en Coronado, Buenaventura y costas de Panamá.',
+      trafficTolerance: true,
+      shortDescription: 'Hoja fina de color verde oscuro, elegante y uniforme. Ideal para paisajes residenciales refinados y zonas costeras.',
       features: [
-        'Resistencia superior a la brisa marina y salinidad costera',
-        'Crecimiento homogéneo tipo tapete fino ornamental',
-        'Bajo requerimiento de corte frente a otras variedades'
+        'Apta para zonas costeras',
+        'Alta tolerancia al pisoteo',
+        'Alta tolerancia a la sequía gracias a sus raíces profundas'
       ],
       price: 'Ref. $4.25 / m²',
       unit: 'm²',
@@ -120,11 +120,11 @@
       sunLabel: 'Pleno sol directo',
       coastalSalinityTolerance: false,
       trafficTolerance: false,
-      shortDescription: 'Césped de hoja ancha y color verde azulado que forma un tapete tupido, para jardines residenciales a pleno sol.',
+      shortDescription: 'Hoja ancha y gruesa de color verde azulado, tupida y robusta. Perfecta para jardines residenciales.',
       features: [
         'Variedad de pleno sol',
-        'Césped tupido que inhibe la aparición de malezas',
-        'Excelente estética para jardines residenciales'
+        'Tolerancia media al pisoteo',
+        'Tolerancia media a la sequía: necesita humedad adecuada en verano'
       ],
       price: 'Ref. $3.25 / m²',
       unit: 'm²',
@@ -820,38 +820,10 @@
     // SERVICIOS B2B, HIDROSIEMBRA Y AGROINDUSTRIA
     // -------------------------------------------------------------
     {
-      id: 'sp_hidrosiembra_b2b',
-      name: 'Hidrosiembra mecanizada de taludes',
-      scientificName: 'Revegetación hidráulica',
-      category: 'b2b',
-      subcategory: 'ingenieria_taludes',
-      photoUrl: 'assets/img/HIDROSIEMBRA-MAQUINA.webp',
-      alternatePhotos: [],
-      isRealPhoto: true,
-      isOfficial: true,
-      isMockup: false,
-      sourceTag: OFFICIAL_PHOTO_TAG,
-      badge: 'Foto oficial JUSA',
-      badgeClass: 'badge-official',
-      sunRequirement: 'sol',
-      sunLabel: 'Pleno sol / obras viales',
-      coastalSalinityTolerance: false,
-      trafficTolerance: false,
-      shortDescription: 'Equipo propio hidrosembrador rotulado para estabilización de taludes, minería y obras civiles en Panamá. Aplica lechada de semillas tropicales, mulch y fijadores.',
-      features: [
-        'Estabilización de taludes y control de erosión al 98%',
-        'Maquinaria pesada propia hidrosembradora en obra',
-        'Cumplimiento con especificaciones de ingeniería vial'
-      ],
-      price: 'Ref. $1.85 / m²',
-      unit: 'm²',
-      tags: ['Obra civil', 'Hidrosiembra', 'Talud', 'Control de Erosión', 'Maquinaria', 'Obras Viales']
-    },
-    {
       id: 'sp_pitahaya_agro',
       name: 'Pitahaya roja de exportación (7 hectáreas)',
       scientificName: 'Hylocereus costaricensis / monacanthus',
-      category: 'b2b',
+      category: 'agro',
       subcategory: 'agroexportacion',
       photoUrl: 'assets/img/pitahaya_fruto_cosecha_cocle.webp',
       alternatePhotos: ['assets/img/Pitahaya2.webp', 'assets/img/nosotros_liderazgo_finca_cocle.webp'],
@@ -908,7 +880,7 @@
    * Filtra dinámicamente el catálogo según criterios combinados.
    * 
    * @param {Object} criteria
-   * @param {string} [criteria.category='all'] - 'all' | 'grama' | 'palma' | 'arbol' | 'planta' | 'b2b'
+   * @param {string} [criteria.category='all'] - 'all' | 'grama' | 'palma' | 'arbol' | 'planta' | 'agro'
    * @param {string} [criteria.query=''] - Texto de búsqueda libre (nombre, científico, tags, descripción)
    * @param {string} [criteria.sun] - 'sol' | 'sombra' | 'all'
    * @param {boolean} [criteria.salinity] - Si es true, filtra solo tolerantes a salinidad marina

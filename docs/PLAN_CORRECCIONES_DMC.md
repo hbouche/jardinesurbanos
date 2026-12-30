@@ -213,14 +213,39 @@ Fuente: https://ju-revision-web.netlify.app/ (35 comentarios; el número es el d
 | Calculadora | 10 | Sin la etiqueta "Cálculo agronómico" |
 | Menú | 5 | Inicio, Sobre nosotros, **Grama** (Residencial y Comercial dentro), **Vivero** (`/catalogo/`), **Hidrosiembra**, Contacto. Aplicado el 30-dic-2026 |
 
-### Pendientes de respuesta (6)
+### Pendientes de respuesta (5; el 24 se resolvió en la ronda 3)
 | Comentario | Qué falta |
 |---|---|
 | 9 | Confirmar el cambio de la calculadora por descripción + m² + enlace de cómo medir |
 | 13 | Lista correcta de servicios para el formulario de Hidrosiembra |
 | 19 | Foto de un proyecto comercial real |
-| 24 | Textos de grama de la web actual (permiso para leer jardinesurbanos.com) |
 | 26 | Texto de Nosotros que escribirá Xavier (hoy sigue diciendo "más de 7 hectáreas") |
 | 35 | Qué especies van en "sol" y cuáles en "interior" |
 
-Por confirmar: ortografía de "cospe" y si "+5,000 m²/día" se mantiene en la página de Hidrosiembra.
+Por confirmar: ortografía de "cospe".
+
+---
+
+## Ronda 3: comentarios de DMC en el sitio de revisión (28-dic-2026)
+31 comentarios (n.º 38 a 68; el 36 y el 37 no existen). Aplicados el 30-dic-2026. Los hicieron sobre la versión anterior, así que 39, 40, 41 y 51 ya estaban resueltos.
+
+**Cambio de estructura:** Residencial pasa a ser **Grama** (`/grama/`, residencial, comercial e institucional) y Comercial pasa a ser **Vivero** (`/vivero/`). `/residencial/` y `/comercial/` redirigen a las nuevas. Menú: Inicio, Sobre nosotros, Grama, Vivero, Hidrosiembra, Contacto. El catálogo se abre desde Vivero, Inicio y el footer.
+
+| Página | Comentarios | Cambio |
+|---|---|---|
+| Inicio | 38 | Un solo botón: "Cotiza tu proyecto aquí" (abre la calculadora) |
+| Nosotros | 39, 40, 41 | Ya aplicados en la ronda 2 |
+| Grama | 42 a 46, 54 | Título, etiquetas y llamado a la calculadora como los redactó DMC |
+| Grama | 47 a 53 | Pasos Medición, Cosecha, Despacho e Instalación con sus textos |
+| Grama | 61, 62 | "Respaldamos los cronogramas de entrega de tu obra" (venía de Comercial) reemplaza a "El proceso de suministro en 4 pasos" |
+| Vivero | 55 a 60 | Título y texto nuevos, sin etiqueta, foto del vivero, botones "Ver el catálogo" y "Coordinar visita al vivero" (WhatsApp) |
+| Hidrosiembra | 63, 64, 66 | Sin "Cargar pliego / BoQ" ni la tarjeta BoQ. También salió "Descargar especificación técnica", que descargaba ese texto |
+| Hidrosiembra | 65 | Los 3 beneficios de jardinesurbanos.com reemplazan la matriz hidráulica |
+| Catálogo | 67 | "Gramas, plantas, árboles y palmas", sin hidrosiembra |
+| Catálogo | 68 | Parcial: textos de grama y de cada categoría tomados de jardinesurbanos.com |
+
+De paso queda resuelto el comentario 24 de Xavier (textos de grama de la web actual) y "+5,000 m²/día" ya no aparece en el sitio (estaba en la matriz que DMC pidió reemplazar).
+
+### Pendiente
+- **68:** las descripciones por especie. El catálogo que enlaza la web actual (catalogodecultivosjusa.tiiny.site) da error 404. Hace falta el PDF del catálogo.
+- De Xavier: 9, 13, 19, 26 y 35 (ver ronda 2).

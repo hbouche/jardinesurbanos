@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const path = require('path'); const fs = require('fs');
 const root = path.resolve(__dirname, '..', 'site');
-const pages = ['index.html', 'nosotros/index.html', 'residencial/index.html', 'comercial/index.html',
+const pages = ['index.html', 'nosotros/index.html', 'grama/index.html', 'vivero/index.html',
   'hidrosiembra/index.html', 'catalogo/index.html', 'calculadora/index.html', 'contacto/index.html'];
 (async () => {
   const browser = await chromium.launch();

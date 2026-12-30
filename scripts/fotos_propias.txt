@@ -51,3 +51,6 @@ slider-8-black
 slider-9-black
 uvero_de_playa_costero
 video_finca_dron_poster
+vivero_arboles
+vivero_palmas
+vivero_plantas

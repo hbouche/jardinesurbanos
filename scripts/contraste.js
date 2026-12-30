@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const root = path.resolve(__dirname, '..', 'site');
-const pages = ['index.html', 'nosotros/index.html', 'residencial/index.html', 'comercial/index.html',
+const pages = ['index.html', 'nosotros/index.html', 'grama/index.html', 'vivero/index.html',
   'hidrosiembra/index.html', 'catalogo/index.html', 'calculadora/index.html', 'contacto/index.html'];
 const vp = process.argv[2] === 'movil' ? { width: 390, height: 844 } : { width: 1440, height: 900 };
 (async () => {

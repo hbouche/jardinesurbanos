@@ -60,7 +60,7 @@
       name: 'Grama Zoysia Toro',
       scientificName: "Zoysia japonica 'Toro'",
       supplyMode: 'Tarimas de finca',
-      shortDescription: 'Grama de hoja media y color verde esmeralda intenso cultivada en Río Grande, Coclé. Resiste bien el pisoteo y se regenera rápido.',
+      shortDescription: 'Hoja de textura media y color verde oscuro todo el año. Densa, con alta tolerancia al pisoteo y excelente a la sequía.',
       isHydroseeding: false
     },
     zoysia_toro_deportivo: {
@@ -76,7 +76,7 @@
       name: 'Grama Zoysia Japónica',
       scientificName: 'Zoysia japonica',
       supplyMode: 'Tarimas de finca',
-      shortDescription: 'Césped de textura fina con la mayor tolerancia comprobada al salitre costero, brisa marina y suelos arenosos en el litoral pacífico y caribeño.',
+      shortDescription: 'Hoja fina de color verde oscuro, elegante y uniforme. Alta tolerancia al pisoteo y a la sequía; ideal para zonas costeras.',
       isHydroseeding: false
     },
     san_agustin: {
@@ -84,7 +84,7 @@
       name: 'Grama San Agustín',
       scientificName: 'Stenotaphrum secundatum',
       supplyMode: 'Tarimas de finca',
-      shortDescription: 'Variedad de hoja ancha y color verde azulado que forma un césped tupido. Es de pleno sol.',
+      shortDescription: 'Hoja ancha y gruesa de color verde azulado, tupida y robusta. Perfecta para jardines residenciales.',
       isHydroseeding: false
     },
     hidrosiembra: {

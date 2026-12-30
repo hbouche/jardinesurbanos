@@ -99,21 +99,6 @@
       });
     }
 
-    // Submenú "Grama" (escritorio): clic o toque para abrir; se cierra con Escape, al salir o al hacer clic fuera
-    document.querySelectorAll('.nav-item-sub').forEach(function(item) {
-      const toggle = item.querySelector('.nav-sub-toggle');
-      const setOpen = function(open) {
-        item.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      };
-      toggle.addEventListener('click', function() { setOpen(!item.classList.contains('open')); });
-      item.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && item.classList.contains('open')) { setOpen(false); toggle.focus(); }
-      });
-      item.addEventListener('focusout', function(e) { if (!item.contains(e.relatedTarget)) setOpen(false); });
-      document.addEventListener('click', function(e) { if (!item.contains(e.target)) setOpen(false); });
-    });
-
     drawerLinks.forEach(function(link) {
       link.addEventListener('click', closeDrawer);
     });
@@ -529,6 +514,7 @@ ${lead.name}`
     const categoryTabs = document.querySelectorAll('.catalog-tab[data-cat]');
     const searchInput = document.querySelector('#catalog-search');
     const traitButtons = document.querySelectorAll('[data-filter-trait]');
+    const catalogDesc = document.querySelector('#catalog-desc');
 
     // En Inicio solo se muestran las especies destacadas (data-destacadas); el catálogo completo vive en su página
     const destacadas = (catalogGrid.getAttribute('data-destacadas') || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -644,14 +630,19 @@ ${lead.name}`
         traffic: filterTraffic ? true : undefined
       });
       renderSpeciesCards(filtered);
+      const cat = catalog.CATEGORIES.find(c => c.key === currentCategory);
+      if (catalogDesc && cat && cat.descripcion) catalogDesc.textContent = cat.descripcion;
+    }
+
+    function selectCategory(key) {
+      currentCategory = key;
+      categoryTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-cat') === key));
     }
 
     // Category Tabs Click
     categoryTabs.forEach(function(tab) {
       tab.addEventListener('click', function() {
-        categoryTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        currentCategory = tab.getAttribute('data-cat') || 'all';
+        selectCategory(tab.getAttribute('data-cat') || 'all');
         applyFilters();
       });
     });
@@ -679,6 +670,10 @@ ${lead.name}`
         applyFilters();
       });
     });
+
+    // Llegar desde Vivero con la categoría elegida: /catalogo/?cat=planta
+    const catInicial = new URLSearchParams(window.location.search).get('cat');
+    if (Array.from(categoryTabs).some(t => t.getAttribute('data-cat') === catInicial)) selectCategory(catInicial);
 
     // Initial render
     applyFilters();
@@ -780,46 +775,6 @@ ${lead.name}`
   }
 
   /**
-   * 7. 1-Click BoQ Spec Copier
-   */
-  function initBoQSpecCopier() {
-    const copyBtns = document.querySelectorAll('[data-action="copy-spec"]');
-    copyBtns.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        const targetSelector = btn.getAttribute('data-target');
-        const targetEl = targetSelector ? document.querySelector(targetSelector) : null;
-        const textToCopy = targetEl ? targetEl.innerText.trim() : (btn.getAttribute('data-text') || '');
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textToCopy).then(function() {
-            showToast('Especificación técnica copiada al portapapeles');
-          }).catch(function() {
-            fallbackCopy(textToCopy);
-          });
-        } else {
-          fallbackCopy(textToCopy);
-        }
-      });
-    });
-
-    function fallbackCopy(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Especificación copiada');
-      } catch (err) {
-        alert('Copia el siguiente texto:\n\n' + text);
-      }
-      document.body.removeChild(textarea);
-    }
-  }
-
-  /**
    * 8. Form Validation & Ley 81 Compliance
    */
   function initForms() {
@@ -847,7 +802,12 @@ ${lead.name}`
           const prov = (form.querySelector('[name="provincia"]') || {}).value || '';
           const msg = (form.querySelector('[name="mensaje"]') || {}).value || '';
 
-          const fullMsg = `Hola Jardines Urbanos, mi nombre es ${name} (Tel: ${phone}), ubicado en ${prov}. Consulta: ${msg}`;
+          // Campos propios de cada formulario (data-wa="Etiqueta"): metraje, tipo de intervención, responsable…
+          const extras = Array.from(form.querySelectorAll('[data-wa]'))
+            .filter(el => el.value.trim())
+            .map(el => `\n• ${el.getAttribute('data-wa')}: ${el.value.trim()}`).join('');
+
+          const fullMsg = `Hola Jardines Urbanos, mi nombre es ${name} (Tel: ${phone}), ubicado en ${prov}.${extras}${extras ? '\n' : ' '}Consulta: ${msg}`;
           const waUrl = `https://wa.me/50765390949?text=${encodeURIComponent(fullMsg)}`;
           window.open(waUrl, '_blank');
           showToast('Abriendo WhatsApp de Jardines Urbanos...');
@@ -1065,7 +1025,6 @@ ${lead.name}`
     initCalculator();
     initCatalog();
     initComparators();
-    initBoQSpecCopier();
     initForms();
     initOmnichannel();
   }

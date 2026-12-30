@@ -87,7 +87,7 @@ runTest('Precios referenciales de vivero presentes y válidos en catálogo', () 
 });
 
 runTest('Todas las especies deben tener atributos taxonómicos completos (id, nombre, categoría, descripción)', () => {
-  const validCategories = ['grama', 'palma', 'arbol', 'planta', 'b2b'];
+  const validCategories = ['grama', 'palma', 'arbol', 'planta', 'agro'];
   const ids = new Set();
 
   allSpecies.forEach(sp => {
@@ -146,12 +146,11 @@ runTest("Filtro 'planta' debe retornar plantas ornamentales (monstera, xanadu, g
   assert.ok(result.length >= 5, `Se esperaban >= 5 plantas, encontradas: ${result.length}`);
 });
 
-runTest("Filtro 'b2b' debe retornar hidrosiembra y cultivo de pitahaya", () => {
-  const result = JUSA_Catalog.filterBotanicalCatalog({ category: 'b2b' });
-  assert.strictEqual(result.length, 2);
-  const names = result.map(r => r.name);
-  assert.ok(names.some(n => n.includes('Hidrosiembra')));
-  assert.ok(names.some(n => n.includes('Pitahaya')));
+runTest("El catálogo no incluye hidrosiembra (revisión DMC); la pitahaya queda en 'agro'", () => {
+  const result = JUSA_Catalog.filterBotanicalCatalog({ category: 'agro' });
+  assert.deepStrictEqual(result.map(r => r.id), ['sp_pitahaya_agro']);
+  assert.ok(!allSpecies.some(sp => /hidrosiembra/i.test(sp.name)));
+  assert.ok(!JUSA_Catalog.CATEGORIES.some(c => /hidrosiembra/i.test(c.label)));
 });
 
 // -------------------------------------------------------------------
@@ -248,7 +247,7 @@ runTest('getCatalogStats() debe reportar métricas precisas de inventario', () =
   assert.ok(stats.categoriesCount.palma >= 5);
   assert.ok(stats.categoriesCount.arbol >= 5);
   assert.ok(stats.categoriesCount.planta >= 5);
-  assert.strictEqual(stats.categoriesCount.b2b, 2);
+  assert.strictEqual(stats.categoriesCount.agro, 1);
 });
 
 // -------------------------------------------------------------------

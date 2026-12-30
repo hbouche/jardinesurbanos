@@ -56,7 +56,7 @@ assert(tokensCss.includes('JetBrains Mono'), 'tokens.css defines JetBrains Mono 
 console.log('\n--- 2. HTML Pages Existence ---');
 const requiredPages = [
   'index.html',
-  'residencial/index.html',
+  'grama/index.html',
   'hidrosiembra/index.html',
   'catalogo/index.html',
   'calculadora/index.html',
@@ -124,18 +124,21 @@ assert(indexHtml.includes('Finca propia en Coclé'), 'Franja de cifras: finca pr
 assert(indexHtml.includes('50 ha') && indexHtml.includes('+7 millones'), 'Franja de cifras: 50 ha y +7 millones de m² revegetados');
 assert(!indexHtml.includes('m²/día') && !indexHtml.includes('Adaptación genética'), 'Franja de cifras sin capacidad diaria ni adaptación genética');
 
-// Menú pedido por el cliente: Grama (Residencial y Comercial dentro), Vivero, Hidrosiembra
+// Menú pedido por el cliente: Grama, Vivero, Hidrosiembra
 {
-  const nav = indexHtml.match(/<ul class="nav-menu">[\s\S]*?<\/nav>/)[0];
-  const orden = ['Inicio', 'Sobre nosotros', 'Grama', 'Residencial', 'Comercial', 'Vivero', 'Hidrosiembra', 'Contacto'];
-  const pos = orden.map(t => nav.search(new RegExp('>\\s*' + t + '\\s*<')));
-  assert(pos.every((p, i) => p >= 0 && (i === 0 || p > pos[i - 1])), 'Menú en el orden Grama (Residencial, Comercial), Vivero, Hidrosiembra');
-  assert(/submenu-grama"[\s\S]*residencial\/[\s\S]*comercial\/[\s\S]*?<\/ul>/.test(nav), 'Residencial y Comercial van dentro de Grama');
-  assert(!/>Catálogo</.test(nav), 'El catálogo se llama Vivero en el menú');
+  const nav = indexHtml.match(/<ul class="nav-menu">[\s\S]*?<\/ul>/)[0];
+  const items = [...nav.matchAll(/<a href="[^"]*"[^>]*>\s*([^<]+?)\s*<\/a>/g)].map(m => m[1]);
+  assert(items.join('|') === 'Inicio|Sobre nosotros|Grama|Vivero|Hidrosiembra|Contacto', 'Menú: ' + items.join(', '));
+  assert(nav.includes('href="grama/"') && nav.includes('href="vivero/"'), 'Grama y Vivero abren sus propias páginas');
 }
+// Las direcciones viejas redirigen a las nuevas
+[['residencial', 'grama'], ['comercial', 'vivero']].forEach(([vieja, nueva]) => {
+  const stub = fs.readFileSync(path.join(SITE_DIR, vieja, 'index.html'), 'utf-8');
+  assert(stub.includes(`url=../${nueva}/`) && stub.includes('noindex'), `/${vieja}/ redirige a /${nueva}/`);
+});
 
 // Revisión del cliente (dic. 2026): palabras que no deben aparecer en ninguna página
-['index.html', 'nosotros', 'residencial', 'comercial', 'hidrosiembra', 'catalogo', 'calculadora', 'contacto', 'politica-de-datos'].forEach(p => {
+['index.html', 'nosotros', 'grama', 'vivero', 'hidrosiembra', 'catalogo', 'calculadora', 'contacto', 'politica-de-datos'].forEach(p => {
   const file = p.endsWith('.html') ? p : p + '/index.html';
   const visible = fs.readFileSync(path.join(SITE_DIR, file), 'utf-8').replace(/<(script|style)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '');
   const found = visible.match(/\brollos?\b|\bmerma\b|\bfincas\b|botánico vivo|vivero botánico|pluma hidráulica|erosión de taludes|45 m²/gi);
@@ -151,18 +154,26 @@ assert(indexHtml.includes('thumb-bar'), 'Mobile sticky bottom thumb action bar i
 
 // 6. Sub-Pages Specific Requirements
 console.log('\n--- 6. Standalone Sub-Pages Requirements ---');
-const residencialHtml = fs.readFileSync(path.join(SITE_DIR, 'residencial/index.html'), 'utf-8');
+const residencialHtml = fs.readFileSync(path.join(SITE_DIR, 'grama/index.html'), 'utf-8');
 assert(residencialHtml.includes('Zoysia Toro') && residencialHtml.includes('Zoysia Japónica') && residencialHtml.includes('San Agustín'),
   'residencial.html covers the 3 core sod varieties');
-assert(residencialHtml.includes('calculadora/?escenario=residencial'), 'residencial.html enlaza a la calculadora única preseleccionada');
+assert(residencialHtml.includes('href="../calculadora/"'), 'Grama enlaza a la calculadora única');
+['Soluciones residenciales, comerciales e institucionales', '>Variedades de césped<', '>De finca a tu proyecto<', 'Respaldamos los cronogramas de entrega de tu obra', '>Medición<', '>Cosecha<', '>Instalación<', 'personal idóneo', 'Calcula los metros cuadrados para tu jardín'].forEach(t =>
+  assert(residencialHtml.includes(t), 'Grama (revisión DMC): ' + t));
+const viveroHtml = fs.readFileSync(path.join(SITE_DIR, 'vivero/index.html'), 'utf-8');
+['Contamos con plantas, árboles y palmas', 'href="../catalogo/"', 'Coordinar visita al vivero', 'vivero_hero.webp'].forEach(t =>
+  assert(viveroHtml.includes(t), 'Vivero (revisión DMC): ' + t));
+assert(!/cronogramas|escenario=comercial/.test(viveroHtml), 'Vivero sin los bloques de grama');
 
 const b2bHtml = fs.readFileSync(path.join(SITE_DIR, 'hidrosiembra/index.html'), 'utf-8');
-assert(b2bHtml.includes('Hasta 60°') && (b2bHtml.includes('(Talud 1:1)') || b2bHtml.includes('(1:1)')), 'b2b-hidrosiembra.html includes max slope 60° spec');
-assert(b2bHtml.includes('data-action="copy-spec"'), 'b2b-hidrosiembra.html includes BoQ Spec Copier');
+assert(/hasta 60° \(1:1\)/i.test(b2bHtml), 'Hidrosiembra indica taludes de hasta 60° (1:1)');
+assert(!/BoQ|copy-spec|download-spec|Cargar pliego/.test(b2bHtml), 'Hidrosiembra sin pliegos ni BoQ (revisión DMC)');
+assert(b2bHtml.includes('Beneficios de la hidrosiembra') && b2bHtml.includes('Bajo impacto ambiental'), 'Hidrosiembra con los beneficios de la web actual');
 
 const catalogoHtml = fs.readFileSync(path.join(SITE_DIR, 'catalogo/index.html'), 'utf-8');
 assert(catalogoHtml.includes('catalog-grid'), 'catalogo.html includes dynamic catalog grid');
 assert(catalogoHtml.includes('catalog-tab'), 'catalogo.html includes category tabs');
+assert(!/data-cat="b2b"/.test(catalogoHtml) && catalogoHtml.includes('Gramas, plantas, árboles y palmas'), 'Catálogo sin hidrosiembra');
 
 const calcHtml = fs.readFileSync(path.join(SITE_DIR, 'calculadora/index.html'), 'utf-8');
 assert(calcHtml.includes('calc-widget'), 'calculadora.html includes full interactive calculator');

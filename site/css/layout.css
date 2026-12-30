@@ -1846,35 +1846,5 @@ img {
 /* WhatsApp es el contacto principal del cintillo; el fijo queda en segundo plano (revisión del cliente, dic. 2026) */
 .top-bar-link.top-bar-link-principal { color: var(--color-lime); font-weight: 700; }
 
-/* Menú: Grama agrupa Residencial y Comercial (revisión del cliente, dic. 2026) */
-.nav-item-sub { position: relative; }
-.nav-sub-toggle {
-  background: none; border: 0; cursor: pointer; font-family: inherit; line-height: inherit;
-  display: inline-flex; align-items: center; gap: 4px;
-}
-.nav-sub-flecha { transition: transform var(--transition-fast); }
-.nav-submenu {
-  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-  min-width: 176px; margin: 0; padding: var(--space-2); list-style: none;
-  background: var(--color-forest-dark); border: 1px solid var(--color-border-dark); border-radius: var(--radius-md);
-  box-shadow: var(--shadow-dark); visibility: hidden; opacity: 0; transition: opacity var(--transition-fast), visibility var(--transition-fast);
-}
-/* puente invisible: el puntero no pierde el submenú al bajar desde el botón */
-.nav-submenu::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
-.nav-item-sub.open .nav-submenu { visibility: visible; opacity: 1; }
-.nav-item-sub.open .nav-sub-flecha { transform: rotate(180deg); }
-@media (hover: hover) {
-  .nav-item-sub:hover .nav-submenu { visibility: visible; opacity: 1; }
-  .nav-item-sub:hover .nav-sub-flecha { transform: rotate(180deg); }
-}
-.nav-submenu-link {
-  display: block; padding: 0.6rem 0.9rem; border-radius: var(--radius-sm); white-space: nowrap;
-  color: var(--color-text-dim); text-decoration: none; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold);
-}
-.nav-submenu-link:hover, .nav-submenu-link:focus-visible, .nav-submenu-link.active { background: rgba(255, 255, 255, 0.08); color: var(--color-text-light); }
-.nav-submenu-link.active { box-shadow: inset 3px 0 0 var(--color-jusa); }
-
-/* Menú móvil: Grama como título de grupo, con sus dos páginas debajo */
-.drawer-nav-grupo { display: block; padding: 4px 16px; font-size: 1.15rem; font-weight: var(--fw-semibold); color: var(--color-text-light); }
-.drawer-nav-sublist { list-style: none; margin: 0 0 0 16px; padding: 0; border-left: 2px solid rgba(113, 179, 71, 0.45); }
-.drawer-nav-sublist .drawer-nav-link { font-size: 1.02rem; padding: 8px 16px; }
+/* En móvil las etiquetas largas del comparador se montaban una sobre otra */
+@media (max-width: 640px) { .ba-detalle { display: none; } }

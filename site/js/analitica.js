@@ -7,6 +7,7 @@
  *
  * Eventos (mismo nombre en GA4, en dataLayer y como evento personalizado en Meta):
  *   cotizar_residencial · cotizar_comercial · cotizar_hidrosiembra  → botones de cotizar por tipo de cliente
+ *   cotizar_proyecto       → botón "Cotiza tu proyecto aquí" de Inicio
  *   calculadora_abrir      → enlaces a la calculadora sin tipo preseleccionado
  *   calculadora_cotizacion → WhatsApp / PDF / correo desde el resultado de la calculadora
  *   whatsapp_click · llamada_click · correo_click → contacto directo
@@ -100,7 +101,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBanner);
   else initBanner();
 
-  var META_LEAD = { cotizar_residencial: 1, cotizar_comercial: 1, cotizar_hidrosiembra: 1, calculadora_cotizacion: 1, formulario_envio: 1 };
+  var META_LEAD = { cotizar_proyecto: 1, cotizar_residencial: 1, cotizar_comercial: 1, cotizar_hidrosiembra: 1, calculadora_cotizacion: 1, formulario_envio: 1 };
   var META_CONTACT = { whatsapp_click: 1, llamada_click: 1, correo_click: 1 };
 
   function track(name, params) {
@@ -128,6 +129,7 @@
     if (/^https:\/\/wa\.me\//.test(href)) return 'whatsapp_click';
     if (/^tel:/.test(href)) return 'llamada_click';
     if (/^mailto:/.test(href)) return 'correo_click';
+    if (text.indexOf('cotiza tu proyecto') === 0) return 'cotizar_proyecto';
     if (/calculadora\/?(\?|#|$)/.test(href)) {
       if (/escenario=(residencial|jardin)/.test(href)) return 'cotizar_residencial';
       if (/escenario=comercial/.test(href)) return 'cotizar_comercial';
