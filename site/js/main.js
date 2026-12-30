@@ -99,6 +99,21 @@
       });
     }
 
+    // Submenú "Grama" (escritorio): clic o toque para abrir; se cierra con Escape, al salir o al hacer clic fuera
+    document.querySelectorAll('.nav-item-sub').forEach(function(item) {
+      const toggle = item.querySelector('.nav-sub-toggle');
+      const setOpen = function(open) {
+        item.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      toggle.addEventListener('click', function() { setOpen(!item.classList.contains('open')); });
+      item.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && item.classList.contains('open')) { setOpen(false); toggle.focus(); }
+      });
+      item.addEventListener('focusout', function(e) { if (!item.contains(e.relatedTarget)) setOpen(false); });
+      document.addEventListener('click', function(e) { if (!item.contains(e.target)) setOpen(false); });
+    });
+
     drawerLinks.forEach(function(link) {
       link.addEventListener('click', closeDrawer);
     });

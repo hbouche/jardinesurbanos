@@ -195,7 +195,7 @@ Capturas en desktop y móvil de cada página, comparadas con las de la Fase 0. V
 ## Ronda 2: comentarios de Xavier en el sitio de revisión (19-dic-2026)
 Fuente: https://ju-revision-web.netlify.app/ (35 comentarios; el número es el del pin en el sitio).
 
-### Aplicados el 29-dic-2026 (28)
+### Aplicados el 29 y 30-dic-2026 (29)
 | Página | Comentarios | Cambio |
 |---|---|---|
 | Inicio | 1, 2, 3, 16, 22 | "Grama" y "finca" en singular; título, subtítulo y servicios como los redactó |
@@ -211,11 +211,11 @@ Fuente: https://ju-revision-web.netlify.app/ (35 comentarios; el número es el d
 | Hidrosiembra | 11, 12, 14, 15 | Metraje solo en m², botón y texto de ayuda nuevos, "control de erosión en taludes" |
 | Catálogo | 32, 33, 34 | Sin "botánico vivo"; "Plantas, palmas y árboles cultivados"; filtro "Árboles" |
 | Calculadora | 10 | Sin la etiqueta "Cálculo agronómico" |
+| Menú | 5 | Inicio, Sobre nosotros, **Grama** (Residencial y Comercial dentro), **Vivero** (`/catalogo/`), **Hidrosiembra**, Contacto. Aplicado el 30-dic-2026 |
 
-### Pendientes de respuesta (7)
+### Pendientes de respuesta (6)
 | Comentario | Qué falta |
 |---|---|
-| 5 | Menú "Grama, Vivero, Hidrosiembra": decidir qué pasa con Residencial y Comercial |
 | 9 | Confirmar el cambio de la calculadora por descripción + m² + enlace de cómo medir |
 | 13 | Lista correcta de servicios para el formulario de Hidrosiembra |
 | 19 | Foto de un proyecto comercial real |

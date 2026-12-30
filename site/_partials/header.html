@@ -47,10 +47,18 @@
         <ul class="nav-menu">
           <li><a href="{{HOME}}" class="nav-link{{ACTIVE:index}}">Inicio</a></li>
           <li><a href="{{PAGES}}nosotros/" class="nav-link{{ACTIVE:nosotros}}">Sobre nosotros</a></li>
-          <li><a href="{{PAGES}}residencial/" class="nav-link{{ACTIVE:residencial}}">Residencial</a></li>
-          <li><a href="{{PAGES}}comercial/" class="nav-link{{ACTIVE:comercial}}">Comercial</a></li>
+          <li class="nav-item-sub">
+            <button type="button" class="nav-link nav-sub-toggle{{ACTIVE:residencial}}{{ACTIVE:comercial}}" aria-expanded="false" aria-controls="submenu-grama">
+              Grama
+              <svg class="svg-icon nav-sub-flecha" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="nav-submenu" id="submenu-grama">
+              <li><a href="{{PAGES}}residencial/" class="nav-submenu-link{{ACTIVE:residencial}}">Residencial</a></li>
+              <li><a href="{{PAGES}}comercial/" class="nav-submenu-link{{ACTIVE:comercial}}">Comercial</a></li>
+            </ul>
+          </li>
+          <li><a href="{{PAGES}}catalogo/" class="nav-link{{ACTIVE:catalogo}}">Vivero</a></li>
           <li><a href="{{PAGES}}hidrosiembra/" class="nav-link{{ACTIVE:hidrosiembra}}">Hidrosiembra</a></li>
-          <li><a href="{{PAGES}}catalogo/" class="nav-link{{ACTIVE:catalogo}}">Catálogo</a></li>
           <li><a href="{{PAGES}}contacto/" class="nav-link{{ACTIVE:contacto}}">Contacto</a></li>
         </ul>
       </nav>
@@ -77,10 +85,15 @@
         <ul class="drawer-nav-list">
           <li><a href="{{HOME}}" class="drawer-nav-link{{ACTIVE:index}}">Inicio</a></li>
           <li><a href="{{PAGES}}nosotros/" class="drawer-nav-link{{ACTIVE:nosotros}}">Sobre nosotros</a></li>
-          <li><a href="{{PAGES}}residencial/" class="drawer-nav-link{{ACTIVE:residencial}}">Residencial</a></li>
-          <li><a href="{{PAGES}}comercial/" class="drawer-nav-link{{ACTIVE:comercial}}">Comercial</a></li>
+          <li>
+            <span class="drawer-nav-grupo" id="drawer-grupo-grama">Grama</span>
+            <ul class="drawer-nav-sublist" aria-labelledby="drawer-grupo-grama">
+              <li><a href="{{PAGES}}residencial/" class="drawer-nav-link{{ACTIVE:residencial}}">Residencial</a></li>
+              <li><a href="{{PAGES}}comercial/" class="drawer-nav-link{{ACTIVE:comercial}}">Comercial</a></li>
+            </ul>
+          </li>
+          <li><a href="{{PAGES}}catalogo/" class="drawer-nav-link{{ACTIVE:catalogo}}">Vivero</a></li>
           <li><a href="{{PAGES}}hidrosiembra/" class="drawer-nav-link{{ACTIVE:hidrosiembra}}">Hidrosiembra</a></li>
-          <li><a href="{{PAGES}}catalogo/" class="drawer-nav-link{{ACTIVE:catalogo}}">Catálogo</a></li>
           <li><a href="{{PAGES}}contacto/" class="drawer-nav-link{{ACTIVE:contacto}}">Contacto</a></li>
         </ul>
       </div>

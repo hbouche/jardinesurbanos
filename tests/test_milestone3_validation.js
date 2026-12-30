@@ -124,6 +124,16 @@ assert(indexHtml.includes('Finca propia en Coclé'), 'Franja de cifras: finca pr
 assert(indexHtml.includes('50 ha') && indexHtml.includes('+7 millones'), 'Franja de cifras: 50 ha y +7 millones de m² revegetados');
 assert(!indexHtml.includes('m²/día') && !indexHtml.includes('Adaptación genética'), 'Franja de cifras sin capacidad diaria ni adaptación genética');
 
+// Menú pedido por el cliente: Grama (Residencial y Comercial dentro), Vivero, Hidrosiembra
+{
+  const nav = indexHtml.match(/<ul class="nav-menu">[\s\S]*?<\/nav>/)[0];
+  const orden = ['Inicio', 'Sobre nosotros', 'Grama', 'Residencial', 'Comercial', 'Vivero', 'Hidrosiembra', 'Contacto'];
+  const pos = orden.map(t => nav.search(new RegExp('>\\s*' + t + '\\s*<')));
+  assert(pos.every((p, i) => p >= 0 && (i === 0 || p > pos[i - 1])), 'Menú en el orden Grama (Residencial, Comercial), Vivero, Hidrosiembra');
+  assert(/submenu-grama"[\s\S]*residencial\/[\s\S]*comercial\/[\s\S]*?<\/ul>/.test(nav), 'Residencial y Comercial van dentro de Grama');
+  assert(!/>Catálogo</.test(nav), 'El catálogo se llama Vivero en el menú');
+}
+
 // Revisión del cliente (dic. 2026): palabras que no deben aparecer en ninguna página
 ['index.html', 'nosotros', 'residencial', 'comercial', 'hidrosiembra', 'catalogo', 'calculadora', 'contacto', 'politica-de-datos'].forEach(p => {
   const file = p.endsWith('.html') ? p : p + '/index.html';
