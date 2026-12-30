@@ -733,6 +733,7 @@ input[type="range"].range-slider::-moz-range-thumb {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  container-type: inline-size; /* permite medir la foto "antes" con cqw */
 }
 
 .ba-after, .ba-before {
@@ -761,8 +762,12 @@ input[type="range"].range-slider::-moz-range-thumb {
   border-right: 2px solid #FFFFFF;
 }
 
+/* La foto "antes" mide siempre el ancho completo del comparador: al deslizar se destapa,
+   no se encoge, y así calza con la de "después". */
 .ba-before img {
-  width: 100%; /* Will be synchronized by JS or fixed */
+  width: 100%;
+  width: 100cqw;
+  max-width: none;
 }
 
 .ba-handle {

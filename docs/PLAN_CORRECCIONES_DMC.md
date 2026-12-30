@@ -249,3 +249,9 @@ De paso queda resuelto el comentario 24 de Xavier (textos de grama de la web act
 ### Pendiente
 - **68:** las descripciones por especie. El catálogo que enlaza la web actual (catalogodecultivosjusa.tiiny.site) da error 404. Hace falta el PDF del catálogo.
 - De Xavier: 9, 13, 19, 26 y 35 (ver ronda 2).
+
+## Antes y después del talud (30 dic 2026)
+
+- La foto de "después" se había cambiado el 11 de noviembre (`2765dcf`) por la de otro talud. Se restauró la original, que hace pareja con la de "antes". Las dos son imágenes referenciales hechas con IA y conservan la etiqueta "imagen referencial".
+- El deslizador encogía la foto de "antes" al moverlo. Ahora la destapa, y las dos fotos calzan en cualquier posición (Inicio e Hidrosiembra).
+- Hay un par real del mismo talud en la web actual del cliente (`2020/05/PHOTO-2025-05-15-13-48-15.jpg`), por si se prefiere usar fotos reales.
