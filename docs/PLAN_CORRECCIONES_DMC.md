@@ -254,4 +254,4 @@ De paso queda resuelto el comentario 24 de Xavier (textos de grama de la web act
 
 - La foto de "después" se había cambiado el 11 de noviembre (`2765dcf`) por la de otro talud. Se restauró la original, que hace pareja con la de "antes". Las dos son imágenes referenciales hechas con IA y conservan la etiqueta "imagen referencial".
 - El deslizador encogía la foto de "antes" al moverlo. Ahora la destapa, y las dos fotos calzan en cualquier posición (Inicio e Hidrosiembra).
-- Hay un par real del mismo talud en la web actual del cliente (`2020/05/PHOTO-2025-05-15-13-48-15.jpg`), por si se prefiere usar fotos reales.
+- Decisión de HB: se usan las fotos reales del cliente, del mismo talud (`talud_real_recien_aplicada` y `talud_real_con_grama`, de la web actual, `2020/05/PHOTO-2025-05-15-13-48-15.jpg`). El "antes" muestra la hidrosiembra recién aplicada. Se quitaron "día 1", "día 35" y "98% en 5 semanas" porque no hay fechas ni mediciones de esas fotos.

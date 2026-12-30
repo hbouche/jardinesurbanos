@@ -49,6 +49,8 @@ servicio_vivero
 slider-5-black
 slider-8-black
 slider-9-black
+talud_real_con_grama
+talud_real_recien_aplicada
 uvero_de_playa_costero
 video_finca_dron_poster
 vivero_arboles
